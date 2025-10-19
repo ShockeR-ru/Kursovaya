@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная страница</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; text-align: center; padding-top: 50px; }
+        h1 { color: #333; }
+        a {
+            text-decoration: none;
+            color: #0066cc;
+            margin: 0 10px;
+            padding: 8px 16px;
+            border: 1px solid #0066cc;
+            border-radius: 4px;
+            display: inline-block;
+            box-sizing: border-box;
+        }
+        a:hover {
+            color: #003366;
+            background-color: #e0e0e0;
+        }
+        .form-container { margin-top: 20px; }
+        .form-container input { margin: 5px; padding: 5px; }
+        .form-container button { padding: 5px 10px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        .form-container button:hover { background-color: #45a049; }
+        .user-box {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+            display: {% if user %}block{% else %}none{% endif %};
+        }
+        .employee-button {
+            background-color: #2196F3; /* Синий цвет */
+            color: white;
+            border: 1px solid #2196F3;
+        }
+        .employee-button:hover {
+            background-color: #1976D2; /* Более тёмный синий при наведении */
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Добро пожаловать на сайт "Диванчик Дроп"!</h1>
+    <p>Разделы:</p>
+    <a href="/goods">Товары</a>
+    <a href="/delivery">Доставка</a>
+    <a href="/health" style="background-color: #ff9800; color: white;">Статус</a>
+    <a href="/employee" class="employee-button">Работнику</a>
+
+    <div class="form-container">
+        <h2>Создать аккаунт</h2>
+        <form action="/register" method="POST">
+            <input type="text" name="username" placeholder="Имя" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Пароль" required>
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+        {% if message %}
+            <p style="color: red;">{{ message }}</p>
+        {% endif %}
+    </div>
+    <div class="user-box">
+        <h3>Добро пожаловать, {{ user.username }}!</h3>
+        <p>Ваш логин: {{ user.email }}</p>
+    </div>
+
+ <div class="Shop">
+     <h3>Контакт для связи: 8 800 555 35 35</h3>
+     <p>или</p>
+     <h3>sozdatelsayt@gmail.com</h3>
+    </div>
+</body>
+</html>

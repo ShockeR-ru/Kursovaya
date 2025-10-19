@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пункты доставки</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; margin: 20px; }
+        h1 { color: #333; text-align: center; }
+        table { width: 80%; margin: 20px auto; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        tr:hover { background-color: #ddd; }
+        a { text-decoration: none; color: #0066cc; }
+        a:hover { color: #003366; }
+    </style>
+</head>
+<body>
+    <h1>Пункты доставки</h1>
+    <table id="deliveryTable">
+        <tr>
+            <th>ID</th>
+            <th>Пункт назначения</th>
+            <th>Стоимость доставки (руб)</th>
+        </tr>
+        {% for item in delivery_points %}
+        <tr>
+            <td>{{ item[0] }}</td> <!-- id -->
+            <td>{{ item[1] }}</td> <!-- destination -->
+            <td>{{ item[2] }}</td> <!-- delivery_cost -->
+        </tr>
+        {% endfor %}
+    </table>
+    <p><a href="/">На главную</a></p>
+</body>
+</html>
